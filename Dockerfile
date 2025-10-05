@@ -38,7 +38,7 @@ RUN /opt/conda/bin/conda run -n trellis pip install \
     pynvml gradio gradio-litmodel3d imageio imageio-ffmpeg \
     easydict rembg onnxruntime-gpu plyfile trimesh pyvista \
     pymeshfix python-igraph safetensors ninja spconv-cu118 \
-    transformers open3d utils3d
+    transformers open3d utils3d nvdiffrast
 
 # Note: Kaolin might need special handling due to compatibility issues
 RUN /opt/conda/bin/conda run -n trellis pip install \
