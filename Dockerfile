@@ -31,8 +31,8 @@ RUN conda env create -f environment.yml && conda clean -afy
 
 # --- Install additional packages ---
 RUN /opt/conda/bin/conda run -n trellis pip install \
-    torch==2.0.1+cu118 torchvision==0.19.0+cu118 \
-    --extra-index-url https://download.pytorch.org/whl/cu118
+    torch==2.4.0+cu118 torchvision==0.19.0+cu118 --extra-index-url https://download.pytorch.org/whl/cu118
+
 
 RUN /opt/conda/bin/conda run -n trellis pip install \
     pynvml gradio gradio-litmodel3d imageio imageio-ffmpeg \
@@ -42,9 +42,8 @@ RUN /opt/conda/bin/conda run -n trellis pip install \
 
 # Note: Kaolin might need special handling due to compatibility issues
 RUN /opt/conda/bin/conda run -n trellis pip install \
-    kaolin==0.15.0 -f https://nvidia-kaolin.s3.us-east-2.amazonaws.com/torch-2.0.1_cu118.html
+    kaolin -f https://nvidia-kaolin.s3.us-east-2.amazonaws.com/torch-2.4.0_cu121.html
 
-# --- Set up shell activation ---
 RUN echo "source /opt/conda/etc/profile.d/conda.sh" >> ~/.bashrc && \
     echo "conda activate trellis" >> ~/.bashrc
 
