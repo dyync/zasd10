@@ -31,14 +31,14 @@ RUN conda env create -f environment.yml && conda clean -afy
 
 # --- Install additional packages ---
 RUN /opt/conda/bin/conda run -n trellis pip install \
-    torch==2.4.0+cu118 torchvision==0.19.0+cu118 \
+    torch==2.0.1+cu118 torchvision==0.19.0+cu118 \
     --extra-index-url https://download.pytorch.org/whl/cu118
 
 RUN /opt/conda/bin/conda run -n trellis pip install \
     pynvml gradio gradio-litmodel3d imageio imageio-ffmpeg \
     easydict rembg onnxruntime-gpu plyfile trimesh pyvista \
     pymeshfix python-igraph safetensors ninja spconv-cu118 \
-    transformers open3d
+    transformers open3d utils3d
 
 # Note: Kaolin might need special handling due to compatibility issues
 RUN /opt/conda/bin/conda run -n trellis pip install \
